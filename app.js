@@ -64,7 +64,7 @@ captureBtn.addEventListener('click', async () => {
 
 // Anfrage an Gemini Vision API senden
 async function identifyCar(base64Image) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
 
     const prompt = `Analysiere dieses Bild und identifiziere das Hauptfahrzeug. 
 Antworte ausschließlich im folgenden JSON-Format ohne Markdown-Codeblöcke:
