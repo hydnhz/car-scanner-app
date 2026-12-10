@@ -1,5 +1,0 @@
-car-scanner-app/
-├── index.html
-├── style.css
-├── app.js
-└── README.md
