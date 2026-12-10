@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CarSnap AI – Auto-Scanner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>CarSnap AI</h1>
+            <button id="settings-btn" title="API-Key einstellen">⚙️</button>
+        </header>
+
+        <!-- API-Key Modal -->
+        <div id="api-modal" class="modal hidden">
+            <div class="modal-content">
+                <h2>Gemini API-Key</h2>
+                <p>Gib deinen Google AI Studio API-Key ein. Er wird nur lokal in deinem Browser gespeichert.</p>
+                <input type="password" id="api-key-input" placeholder="AIzaSy...">
+                <button id="save-key-btn" class="primary-btn">Speichern</button>
+            </div>
+        </div>
+
+        <!-- Kamera-Ansicht -->
+        <main>
+            <div class="camera-wrapper">
+                <video id="video" autoplay playsinline></video>
+                <canvas id="canvas" class="hidden"></canvas>
+                <img id="snapshot-preview" class="hidden" alt="Aufgenommenes Foto">
+                <div class="viewfinder"></div>
+            </div>
+
+            <!-- Ergebnis-Karte -->
+            <div id="result-card" class="result-card hidden">
+                <div id="loader" class="loader hidden">Analysiere Fahrzeug...</div>
+                <div id="result-content">
+                    <span class="badge" id="car-confidence">KI-Erkennung</span>
+                    <h2 id="car-title">Marke & Modell</h2>
+                    <p id="car-details">Baureihe, geschätztes Baujahr & Merkmale</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Steuerung -->
+        <footer>
+            <button id="capture-btn" class="shutter-btn" aria-label="Foto aufnehmen"></button>
+            <button id="reset-btn" class="secondary-btn hidden">Neues Foto</button>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
